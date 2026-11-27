@@ -1,0 +1,10 @@
+{
+  "application_type": "native",
+  "client_id": "https://silverpoint.app/oauth/client-metadata.json",
+  "client_name": "Silverpoint",
+  "client_uri": "https://silverpoint.app",
+  "grant_types": ["authorization_code", "refresh_token"],
+  "redirect_uris": ["http://127.0.0.1/oauth/callback"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}
