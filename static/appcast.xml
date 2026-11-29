@@ -5,6 +5,40 @@
     <description>Silverpoint's updates</description>
     <language>en</language>
     <item>
+      <title>Silverpoint 2026.49.1 (2026.49.1)</title>
+      <pubDate>Sun, 29 Nov 2026 21:18:27 +0000</pubDate>
+      <sparkle:version>2026.49.1</sparkle:version>
+      <sparkle:shortVersionString>2026.49.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description sparkle:format='markdown'>## Silverpoint 2026.49.1
+
+The sixth beta build. Installing it starts the beta's 60 days again.
+
+**New in this build**
+
+- **Your MCP servers on Claude Code and Codex turns.** The servers you connect in Settings ▸ MCP now work when the agent
+  runs on Claude Code or Codex, not only on an API model. Each call still shows its card first, and only the agent in
+  that document's window gets them.
+- **Sign in to MCP servers.** A connected server that asks you to sign in shows Sign In in Settings ▸ MCP. Silverpoint
+  opens the server's sign-in page in your browser and keeps the tokens in your Keychain. Sign Out removes them. A server
+  that needs a client ID of its own can be given one in the same place.
+- **Skills and files from your MCP servers.** When a connected server offers skills, Settings ▸ Skills lists them, each
+  with its own switch, and the agent can read the ones you leave on. It can also read a server's files, and it asks before
+  sending a skill's name to a different server.
+- **Silverpoint's skills and images over MCP.** Claude Code, Codex and any other MCP client connected to Silverpoint can
+  now list and read Silverpoint's skills, and they get the images from screenshots and version comparisons, not just the
+  file paths.
+
+**Also**
+
+- When you remove a connected server or quit, the helper processes it started end with it.
+- A long tool call over MCP, such as an export, no longer loses its answer after 30 seconds.
+- Text from a connected server can no longer pass itself off as Silverpoint's own instructions to the agent.
+</description>
+      <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.49.1/Silverpoint-2026.49.1.dmg' length='35854238' type='application/octet-stream' sparkle:edSignature='hhhZKkUYe5Z5zBJ5Y+CzJm/iXas8Tsemef430dw99aDPXPXx52A1jDpdRKavy3yC7CIgupVrfibD0bMHRJsrAQ=='/>
+    </item>
+    
+    <item>
       <title>Silverpoint 2026.47.2 (2026.47.2)</title>
       <pubDate>Wed, 18 Nov 2026 22:01:11 +0000</pubDate>
       <sparkle:version>2026.47.2</sparkle:version>
@@ -31,6 +65,7 @@ The fifth beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.47.2/Silverpoint-2026.47.2.dmg' length='34234601' type='application/octet-stream' sparkle:edSignature='zwURtbHM3D2X5s+W9DlDFbr0euQqe4AoaeNDdQqXVpbo2nO3aZCNAQbH+RHA46Q52gaNpoINcQe0155sl4nhAw=='/>
     </item>
+    
     
     <item>
       <title>Silverpoint 2026.47.1 (2026.47.1)</title>
@@ -59,6 +94,7 @@ The fifth beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.47.1/Silverpoint-2026.47.1.dmg' length='34233186' type='application/octet-stream' sparkle:edSignature='KiH8i4XHEUUiqP63nDWWrUvmGPYvI9B4Q84jrJgUo7Ul3afLVLnu7i2LAJVSJzWsM84pC2kXU2burO+VvrjvCg=='/>
     </item>
+    
     
     
     <item>
@@ -105,6 +141,7 @@ The fourth beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.46.1 (2026.46.1)</title>
       <pubDate>Tue, 10 Nov 2026 03:19:56 +0000</pubDate>
@@ -139,6 +176,7 @@ The third beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.46.1/Silverpoint-2026.46.1.dmg' length='34311457' type='application/octet-stream' sparkle:edSignature='jEV7gVlOffaKD2NaVJnXkRvzw8XmupmXK7rz82CXz+XcAjTDSpQoc2Afd6G3CnN7yw7KmWpU+lIhACl6bU63AQ=='/>
     </item>
+    
     
     
     
@@ -189,6 +227,7 @@ The second beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.45.1 (2026.45.1)</title>
       <pubDate>Thu, 05 Nov 2026 19:14:20 +0000</pubDate>
@@ -226,6 +265,7 @@ canvas; edit it by hand or keep talking to it. It is free while it is in beta.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.45.1/Silverpoint-2026.45.1.dmg' length='32303531' type='application/octet-stream' sparkle:edSignature='XZQFTUvTqwuVWePQ5SBjYYAf67Um0wjOWf1WuTVvZsIgVLMckHrNl1u4qLYNaNIBpn/IwYQNBQW7cebcg+v6AQ=='/>
     </item>
+  
   
   
   
