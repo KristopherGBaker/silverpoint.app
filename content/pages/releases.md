@@ -5,6 +5,25 @@ summary: "What changed in each build of the Silverpoint beta, newest first."
 layout: article
 ---
 
+## 2026.49.1
+
+November 30, 2026.
+
+The sixth beta build. Installing it starts the beta's 60 days again.
+
+### New in this build
+
+- **Your MCP servers on Claude Code and Codex turns.** The servers you connect in Settings ▸ MCP now work when the agent runs on Claude Code or Codex, not only on an API model. Each call still shows its card first, and only the agent in that document's window gets them.
+- **Sign in to MCP servers.** A connected server that asks you to sign in shows Sign In in Settings ▸ MCP. Silverpoint opens the server's sign-in page in your browser and keeps the tokens in your Keychain. Sign Out removes them. A server that needs a client ID of its own can be given one in the same place.
+- **Skills and files from your MCP servers.** When a connected server offers skills, Settings ▸ Skills lists them, each with its own switch, and the agent can read the ones you leave on. It can also read a server's files, and it asks before sending a skill's name to a different server.
+- **Silverpoint's skills and images over MCP.** Claude Code, Codex and any other MCP client connected to Silverpoint can now list and read Silverpoint's skills, and they get the images from screenshots and version comparisons, not just the file paths.
+
+### Also
+
+- When you remove a connected server or quit, the helper processes it started end with it.
+- A long tool call over MCP, such as an export, no longer loses its answer after 30 seconds.
+- Text from a connected server can no longer pass itself off as Silverpoint's own instructions to the agent.
+
 ## 2026.47.2
 
 November 19, 2026.

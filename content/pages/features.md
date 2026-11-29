@@ -12,6 +12,8 @@ toc: true
 
 Ask in the agent panel and the agent builds frames, components and variables right on your canvas. Let it ask before each change, or just let it work; every turn is one undo step. Before it exports or hands off into a folder, it names every path it will write and waits for you to allow it. It runs on your Claude Code or Codex, an API key (Claude, OpenAI or any OpenAI-compatible server), Apple's on-device model or a local model, and on Claude it can search the web while it works, on every site or only the ones you choose. **Request timeout**, in Settings ▸ Agent ▸ Model, sets how long the agent waits for each provider: a local model gets 10 minutes by default, so it has time to read a long prompt, and a cloud provider gets 2.
 
+Connect **your own MCP servers** in Settings ▸ MCP and the agent can use their tools on every backend, Claude Code and Codex included, and read the files they offer. Each call shows its card first, and only the agent in that document's window gets them. A server that asks you to sign in shows **Sign In**: Silverpoint opens its sign-in page in your browser and keeps the tokens in your Keychain, and Sign Out removes them.
+
 Type **/** in the agent panel for slash commands. /variants, /critique, /fix-lint and /handoff set up a turn for you; /history, /attach, /export and /new act at once and say what they did. A document can carry its own commands, and you can add your own as command files. **/critique** only looks at the design, on every backend; on Claude Code and Codex, that turn has no tool that can change it.
 
 Click the microphone in the composer for **voice input** and speak. Your words appear as text at the caret, and you can type while you dictate and edit before you send; nothing is sent until you send it yourself. Silverpoint turns speech into text on your Mac, in English or Japanese.
@@ -56,7 +58,7 @@ Name a checkpoint before a big change. Compare any version with your current des
 
 ## An MCP server for your own agent
 
-Claude Code, Codex or any MCP client can design in your open documents with the same tools the built-in agent uses. **Help ▸ Connect Claude Code or Codex…** shows the line to add.
+Claude Code, Codex or any MCP client can design in your open documents with the same tools the built-in agent uses. **Help ▸ Connect Claude Code or Codex…** shows the line to add. They can also list and read Silverpoint's skills, and they get the images from screenshots and version comparisons, not just the file paths.
 
 ## Shortcuts, Siri and Spotlight
 
@@ -72,7 +74,7 @@ Variables, text styles and components in one linkable package. Link it to any do
 
 ## Skills, lint rules, hooks and plugins
 
-Teach the agent your conventions with skills, check them with lint rules, run a command after a save or an export with hooks, and add importers, code targets and image providers with plugins.
+Teach the agent your conventions with skills, check them with lint rules, run a command after a save or an export with hooks, and add importers, code targets and image providers with plugins. Skills that a connected MCP server offers appear in Settings ▸ Skills, each with its own switch, and the agent reads the ones you leave on.
 
 ## Early: code and Figma
 
