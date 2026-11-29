@@ -9,7 +9,9 @@ toc: true
 A **skill** is a Markdown guide the agent loads on demand with `read_skill` (how to build a landing page, how your
 brand writes, how a dashboard was laid out), or, when it is marked `load: always`, has in its system prompt from the
 first turn. Silverpoint ships some; you can add your own and override the bundled ones without touching the agent's core
-prompt. The same skills reach the in-app agent, MCP clients and the `silverpoint` command line.
+prompt. The local skills (bundled, a linked package's, yours and the document's) reach the in-app agent, MCP clients and the
+`silverpoint` command line; the skills a connected MCP server serves reach the in-app agent only ([Skills from connected
+servers](#skills-from-connected-servers)).
 
 ## Format
 
@@ -218,7 +220,8 @@ agent's list while the document links the package, and gone when it does not (in
 
 **Collisions inside one folder.** `Brand Kit.md` and `brand-kit.md` are the same name. The first file name in byte
 order wins; the other is skipped and reported as a warning (on stderr in `silverpoint skills`, in the Settings card).
-The resolved list never holds two skills with one name.
+The local layers resolve to one skill per name; a connected server's skills are their own origin beside them, identified
+by server and URI, so a server skill may share a name with a local one (or another server's) without replacing it.
 
 **Document skills** are stored in `document.json` under `skills`:
 
@@ -315,6 +318,88 @@ in the shared catalog, so the in-app agent, MCP clients and `silverpoint call` a
   `always` or `onDemand`, what the saved skill is.
 - An empty body, a scope that is not `document` or `user`, or a name with no letters or digits is a tool error and
   writes nothing.
+
+## Skills over MCP
+
+Silverpoint's own MCP endpoints serve the local skills over the MCP Skills extension (SEP-2640,
+`io.modelcontextprotocol/skills`), so Claude Code, Codex or another client that speaks it can list and load them as
+skills; `read_skill` stays, for clients without the extension. Each endpoint declares the extension in `initialize` and
+answers `skills/list`, `skills/get` and `resources/read`:
+
+- **Each skill is `skill://<slug>/SKILL.md`**, one file: front matter with `name` (the slug) and `description` (the
+  summary, or the title when there is none), then exactly the text `read_skill` returns for it. Names and shadowing are
+  `read_skill`'s: a document skill shadows a user one, which shadows a linked package's, which shadows a bundled one, and
+  only the winner is listed. A skill turned off (`disabled.json`) is not listed, nor is one whose slug is not a valid
+  Agent Skills name (`a-z`, `0-9` and single inner hyphens, 1 to 64 characters, so `Café Notes.md`'s `café-notes` is
+  left out); `read_skill` still reads that one. A connected server's skills are never served here.
+- **Live and verifiable.** The skills are resolved again on every skills or resources request (KBMCPServer's
+  `skillSource`), so a skill edited on disk or in the document, added or removed is served as it is now, with no
+  restart and the same URL and token. Every entry is static: a SHA-256 digest and size for each file, describing the
+  bytes `resources/read` returns in the same request, never `"dynamic"`. A removed skill leaves the listing, and reading
+  its URI is an error.
+- **Which layers each endpoint serves:**
+  - `silverpoint mcp`: all four for its package (bundled, its linked packages', the user's folder, the document's own).
+  - A CLI session's route (a Claude Code or Codex turn): all four for the document the session is pinned to, whatever
+    the turn's tools.
+  - The app's public MCP server (Settings ▸ MCP): the bundled skills and the user's folder only. Its tool calls can
+    target any open document, but a skills request names none, and the frontmost document changes under the client, so
+    serving that document's skills would hand them to a client working on another document. A document's own skills
+    and its linked packages' are read there with `read_skill {name, document}`, which resolves them for the document
+    it names.
+- The instructions are unchanged: they still name the always-loaded skills to read first.
+
+## Skills from connected servers
+
+A server you connect in Settings ▸ MCP ▸ Tools for Silverpoint's agent ([Connected tools](connected-tools.md)) may serve
+skills over MCP: the `io.modelcontextprotocol/skills` extension (SEP-2640). Silverpoint declares the extension when it
+connects; a server that declares it too has its `skills/list` entries read (the listing only, never a file) and offered to
+the in-app agent as their own origin. A server that declares nothing works exactly as before.
+
+- **Identity.** A server skill is the pair of the server's name in your config (never the name the server gives itself)
+  and its `SKILL.md` URI. `read_skill`'s list shows each one by name, server and URI, marked as untrusted content from a
+  connected server, after the local skills. It never replaces, shadows or intercepts a bundled, package, user or document
+  skill of the same name: `read_skill {"name": …}` loads the local one as before, and a server skill loads only with
+  `read_skill {"server": …, "uri": …}`. Two server skills with one name are both listed, told apart by URI. A URI the
+  listing does not have is asked for with `skills/get`.
+- **Loading.** The `SKILL.md` is read when the agent loads it, not before; its supporting files when the agent reads them
+  with `read_resource` (server and URI, resolved against the base URI the load gives). Every read stays on the server
+  named. Only `read_skill {server, uri}` activates a skill: a `SKILL.md` read with `read_resource` (a nested one too) is
+  ordinary Markdown that activates nothing and authorizes none of its files.
+- **Verification.** Before anything is read, the entry must be a valid manifest (each file once, its `SKILL.md` listed,
+  every file under the skill's directory, `sha256:` digests, whole-number sizes, its last path segment its name) within the
+  limits (512 files, 16,777,216 bytes in all); a `"dynamic"` skill cannot be verified and is not offered. A loaded
+  `SKILL.md` must match its entry's size and digest, and its front matter must equal the entry's `frontmatter` field by
+  field (YAML outside a plain block subset fails closed). A mismatch from the listing is refreshed once through
+  `skills/get` and checked again in full; anything that still fails loads nothing. While a skill is loaded (the rest of the
+  conversation), its files are read only as its manifest lists them, each checked against its digest; a file the manifest
+  lacks is refused unread, and a directory shows only the manifest's files, saying when the skill changed on the server.
+- **Untrusted, tagged.** Everything a server sends reaches the model inside a tag naming the server, saying it is
+  untrusted content from a connected server, with its base URI and how to read its files with `read_resource`; the server
+  skills in `read_skill`'s list sit inside one such tag too. No server text can end the tag or open another: names,
+  descriptions, URIs, front-matter keys, MIME types, bodies and the server's error messages have every spelling of the tag
+  escaped, inside the tag and in error results alike. The secret values the server was given are hidden from it, as from
+  a tool's result.
+- **Listings in full.** Every listing (`resources/list`, `skills/list`, a directory) follows every page. A server that
+  sends a cursor again, or pages past 10,000 pages, is refused with an error naming it; its listing is never used in part.
+- **Front matter never acts.** `allowed-tools`, hooks, script fields and `load: always` in a server skill are ignored: it
+  is never always loaded, grants no tool, skips no approval and changes no offered tool. The agent has no shell on any
+  backend, so a body that says to run something has nothing to run it with.
+- **Approval.** Loading a server skill asks on the Allow once / Always allow / Deny card (it is the riskier surface, and
+  every connected tool already asks). Always allow is kept in that server's config entry for the skill's URI, bound to
+  the skill's whole set of `{uri, digest}`: any file changed, added or removed asks again. While a skill from one server is
+  loaded, every call to another server (a tool, a resource, a skill) asks every time, naming both, with no Always allow,
+  before anything is sent to it (a skill it does not list, fetched through `skills/get`, included), and that server's own
+  Always allow is not honored. The files of a skill loaded from the same server need no card of
+  their own while no other server's skill is loaded.
+- **No cache.** Nothing a server serves is written to disk: bodies, files and entries are held in memory for the
+  conversation. What is kept is what the design needs: approvals in the config, switches in `disabled.json`, and the
+  conversation's log.
+- **Switches.** Settings ▸ Skills lists each server skill with its server and description, says why one is not offered
+  (over a limit, generated, invalid), and has a switch. Off writes an entry naming the server and the URI into your skills
+  folder's `disabled.json`: it is not listed to the agent and cannot be loaded, and the same URI on another server stays.
+- **Where.** The in-app agent's API turns, and its Claude Code and Codex turns through the session's own route. Never
+  `silverpoint mcp`, the app's MCP server, `silverpoint tools`, `call` or `skills`: there `read_skill` lists no server
+  skill and refuses one naming a server without contacting anything.
 
 ## House rules
 
