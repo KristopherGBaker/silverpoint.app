@@ -1,13 +1,13 @@
 ---
 title: "Custom lint rules"
-description: "Silverpoint's design check (lint, the inspector's Design Check, silverpoint score, the agent's self-check) runs twenty-seven built-in rules: raw-color, off-grid, text-style, tiny-text, contrast, clipped, empty-mask, brand-drift, missing-font, lane-membership, device-reserved-region, variable-alias,…"
-summary: "Silverpoint's design check (lint, the inspector's Design Check, silverpoint score, the agent's self-check) runs twenty-seven built-in rules: raw-color, off-grid, text-style, tiny-text, contrast, clipped, empty-mask, brand-drift, missing-font, lane-membership, device-reserved-region, variable-alias,…"
+description: "Silverpoint's design check (lint, the inspector's Design Check, silverpoint score, the agent's self-check) runs twenty-eight built-in rules: raw-color, off-grid, text-style, missing-style, tiny-text, contrast, clipped, empty-mask, brand-drift, missing-font, lane-membership, device-reserved-region,…"
+summary: "Silverpoint's design check (lint, the inspector's Design Check, silverpoint score, the agent's self-check) runs twenty-eight built-in rules: raw-color, off-grid, text-style, missing-style, tiny-text, contrast, clipped, empty-mask, brand-drift, missing-font, lane-membership, device-reserved-region,…"
 layout: doc
 toc: true
 ---
 
 Silverpoint's design check (`lint`, the inspector's **Design Check**, `silverpoint score`, the agent's self-check) runs
-twenty-seven built-in rules: `raw-color`, `off-grid`, `text-style`, `tiny-text`, `contrast`, `clipped`, `empty-mask`, `brand-drift`,
+twenty-eight built-in rules: `raw-color`, `off-grid`, `text-style`, `missing-style`, `tiny-text`, `contrast`, `clipped`, `empty-mask`, `brand-drift`,
 `missing-font`, `lane-membership`, `device-reserved-region`, `variable-alias`, `variable-expression`, `shader`, `shader-unused`,
 `shader-uniform-default`, `shader-uniform-range` and `shader-export`, and the nine [craft rules](#craft) (`flat-hierarchy`,
 `heading-rhythm`, `line-length`, `tight-leading`, `nested-card`, `gray-on-color`, `gradient-text`, `emoji-icon`,
@@ -35,6 +35,18 @@ and a problem found only there is reported once, its message ending `(theme <axi
 own brand (#FAF9F5, #F0EEE6, #E8E6DC) and that holds a clay or terracotta fill (#D97757, #C6613F, #C15F3C), each within a few
 values per channel, once per frame. It stays quiet in a document that links a design system (`imports` or `packages`). When the
 user asked for or supplied that palette, the agent turns it off with `set_builtin_lint_rule {rule: "brand-drift", enabled: false}`.
+
+`missing-style` (`warning`) reports each style reference that neither the document nor a linked library defines, which renders
+unstyled: a node's `textStyle` or `layerStyle`, a connector's `labelStyle`, and a text run's own `textStyle` (on its node, the
+message naming the run's `start..<end`), one issue per reference. Names are written as JSON string literals, so a quote mark
+inside one can be seen. When a defined name is the reference once its outer quote marks are removed (a style defined as
+`"\"UI/Body\""` and used as `UI/Body`), the message says `did you mean "\"UI/Body\""`, that the style's name has quote marks in
+it, and to rename it; if the document itself defines that style the fix is a `set_styles` that renames it to the plain name with
+the same definition (applying it twice is harmless). A match in a linked library has no fix, since the library is another
+document to rename it in, and nor does a plain typo, since which style was meant is a judgment. `text-style` covers text with
+no `textStyle` and this rule only a set one, so the two never report the same text. Turn it off like any built-in
+(`set_builtin_lint_rule {rule: "missing-style", enabled: false}`). `set_styles` and `create_style` refuse a name wrapped in quote
+marks, so only an older document can hold one: it still opens and renders as before, with no rewrite, and gets this warning.
 
 `missing-font` (`warning`, no fix) reports a text whose `fontFamily` (or a run's) is neither installed on this Mac nor carried
 by the document (its `fonts`, see [templates-and-styles.md](../templates-and-styles/)'s Fonts in the document), once per text

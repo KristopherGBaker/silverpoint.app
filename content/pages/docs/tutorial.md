@@ -131,7 +131,9 @@ Codex…**: Settings ▸ MCP shows the line to add to your client. With the docu
     In my open Silverpoint document, put the Mesh Gradient shader preset on Tally's hero art.
 
 It calls the same tools the panel's agent does: `list_shaders` with presets, `set_shader` with `{"preset": "mesh-gradient"}`,
-then `batch_design` to set the `Hero art` frame's fill to that shader. The arch on the website now holds the mesh
+then `batch_design` to set the `Hero art` frame's fill to that shader. Each result names the document it acted on, so you
+can see the shader went into Tally. With more than one document open, Claude Code must say which document an edit is for,
+or Silverpoint refuses the edit, so it cannot land in the wrong one. The arch on the website now holds the mesh
 gradient. In the app, select a node and choose **Shader…** in its fill's paint menu to do the same by hand.
 
 ![The website with the Mesh Gradient shader filling the arched hero art](/assets/images/tutorial/07-shader.png)
@@ -160,3 +162,5 @@ opens it.
 ## What changed
 
 What changed: written against Silverpoint 2026.46.1, the first version of this tutorial.
+
+2026.52.1: section 7 now says that each result from Claude Code names the document it acted on, and that with several documents open an edit must name its document or it is refused.
