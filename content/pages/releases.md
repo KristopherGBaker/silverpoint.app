@@ -5,6 +5,22 @@ summary: "What changed in each build of the Silverpoint beta, newest first."
 layout: article
 ---
 
+## 2026.52.1
+
+December 21, 2026.
+
+The seventh beta build. Installing it starts the beta's 60 days again.
+
+### New in this build
+
+- **Clear document targeting over MCP.** When Claude Code, Codex or another MCP client works in Silverpoint, each result now names the document it acted on. With several documents open, an edit that does not say which document it is for is refused, so it cannot land in the wrong one. A read can still leave the document out.
+- **A lint check for missing styles.** Lint now flags any place that refers to a style that no style defines. You can turn the check on or off with the other lint rules.
+
+### Also
+
+- Silverpoint no longer accepts a style name wrapped in quote marks.
+- The Lint rules page on silverpoint.app covers the missing-style check and quoted style names.
+
 ## 2026.49.1
 
 November 30, 2026.

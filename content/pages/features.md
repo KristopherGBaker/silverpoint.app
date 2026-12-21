@@ -26,7 +26,7 @@ Conversation History keeps every conversation with what it cost, so you can pick
 
 ## A real canvas
 
-Frames with auto layout and grids (named areas included), components with variants and properties, variables with light and dark themes, text styles, masks, blend modes and vector editing. Lint checks contrast, spacing and colors as you go, and **craft checks** advise on common weak spots: a flat hierarchy, an uneven heading rhythm, long lines, tight line spacing, cards inside cards, gray text on color, gradient text, emoji used as icons and gaps that are all the same. The canvas is composited on the GPU, so panning and zooming stay smooth in large documents, and with a layer selected you can hold ⌥ to measure the distance to any other layer, as in Figma. While you drag, layers snap to equal gaps between their neighbors, with the gaps and distances shown.
+Frames with auto layout and grids (named areas included), components with variants and properties, variables with light and dark themes, text styles, masks, blend modes and vector editing. Lint checks contrast, spacing and colors as you go, and flags any place that refers to a style that no style defines. **Craft checks** advise on common weak spots: a flat hierarchy, an uneven heading rhythm, long lines, tight line spacing, cards inside cards, gray text on color, gradient text, emoji used as icons and gaps that are all the same. The canvas is composited on the GPU, so panning and zooming stay smooth in large documents, and with a layer selected you can hold ⌥ to measure the distance to any other layer, as in Figma. While you drag, layers snap to equal gaps between their neighbors, with the gaps and distances shown.
 
 ![The main window with Aurora, a weather app designed in Silverpoint](/assets/images/aurora-canvas-light.png)
 
@@ -58,7 +58,7 @@ Name a checkpoint before a big change. Compare any version with your current des
 
 ## An MCP server for your own agent
 
-Claude Code, Codex or any MCP client can design in your open documents with the same tools the built-in agent uses. **Help ▸ Connect Claude Code or Codex…** shows the line to add. They can also list and read Silverpoint's skills, and they get the images from screenshots and version comparisons, not just the file paths.
+Claude Code, Codex or any MCP client can design in your open documents with the same tools the built-in agent uses. **Help ▸ Connect Claude Code or Codex…** shows the line to add. Each result names the document it acted on. With several documents open, an edit that does not say which document it is for is refused, so it cannot land in the wrong one. They can also list and read Silverpoint's skills, and they get the images from screenshots and version comparisons, not just the file paths.
 
 ## Shortcuts, Siri and Spotlight
 
