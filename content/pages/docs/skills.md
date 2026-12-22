@@ -221,7 +221,8 @@ agent's list while the document links the package, and gone when it does not (in
 **Collisions inside one folder.** `Brand Kit.md` and `brand-kit.md` are the same name. The first file name in byte
 order wins; the other is skipped and reported as a warning (on stderr in `silverpoint skills`, in the Settings card).
 The local layers resolve to one skill per name; a connected server's skills are their own origin beside them, identified
-by server and URI, so a server skill may share a name with a local one (or another server's) without replacing it.
+by server and URI, so a server skill may share a name with a local one (or another server's) without replacing it. The
+skills from your coding agents are another such origin, by their own id ([below](#skills-from-your-coding-agents)).
 
 **Document skills** are stored in `document.json` under `skills`:
 
@@ -331,7 +332,7 @@ answers `skills/list`, `skills/get` and `resources/read`:
   `read_skill`'s: a document skill shadows a user one, which shadows a linked package's, which shadows a bundled one, and
   only the winner is listed. A skill turned off (`disabled.json`) is not listed, nor is one whose slug is not a valid
   Agent Skills name (`a-z`, `0-9` and single inner hyphens, 1 to 64 characters, so `Café Notes.md`'s `café-notes` is
-  left out); `read_skill` still reads that one. A connected server's skills are never served here.
+  left out); `read_skill` still reads that one. A connected server's skills, and the skills from your coding agents, are never served here.
 - **Live and verifiable.** The skills are resolved again on every skills or resources request (KBMCPServer's
   `skillSource`), so a skill edited on disk or in the document, added or removed is served as it is now, with no
   restart and the same URL and token. Every entry is static: a SHA-256 digest and size for each file, describing the
@@ -400,6 +401,46 @@ the in-app agent as their own origin. A server that declares nothing works exact
 - **Where.** The in-app agent's API turns, and its Claude Code and Codex turns through the session's own route. Never
   `silverpoint mcp`, the app's MCP server, `silverpoint tools`, `call` or `skills`: there `read_skill` lists no server
   skill and refuses one naming a server without contacting anything.
+
+## Skills from your coding agents
+
+People keep skills for their coding agents in folders of their own: one folder a skill, with a `SKILL.md` (front matter
+`name` and `description`, then Markdown) and often more files beside it. Silverpoint's own agent can use the ones you turn
+on (BACKLOG 99, `AgentSkillSetup`, `AgentSkillAccess`).
+
+- **Where it looks.** Exactly three folders: `~/.claude/skills`, `~/.agents/skills` and `~/.codex/skills`, and in each only
+  the folders directly inside it that hold a `SKILL.md`. Nothing beside them or deeper is searched, no environment
+  variable moves them, and a folder that is not there is not mentioned. Links are resolved: a skill reached twice (these
+  folders often link to each other) is listed once, under the first folder; two different skills with one name are both
+  listed, each with its folder. Library code has no folders (`AgentSkillSetup.none`); only the app passes the three, and
+  tests give temporary ones.
+- **Front matter.** `name` (the folder's name when it has none) and `description` (none is fine), plain, quoted or folded
+  (`>-`, `|`). Every other field, `load: always`, `allowed-tools`, hooks and script fields included, has no effect. A
+  `SKILL.md` that cannot be read, links out of its folder, is not text, is over 256 KB or has no front matter is listed with why and cannot be
+  turned on.
+- **Off until turned on.** Settings ▸ Skills lists them under From your coding agents: name, description, folder, View
+  and a switch, off at first. The switch is kept in the app's defaults (`agentSkills.enabled`) by the skill's resolved
+  folder; one turned on and later deleted is simply not offered. The folders are read again (off the main actor, each
+  `SKILL.md` only when its date or size changed) when Settings opens and when a turn starts, so changes show without a
+  restart. Nothing is ever written to them.
+- **What the agent gets.** A turned-on skill is in `read_skill`'s index as its own origin, "from the person's other
+  agents", by an id that names the folder and the skill (`claude/brand-voice`, never a path), and is read only with
+  `read_skill {"agentSkill": <id>}`, never by name, so it never replaces a bundled, package, user, document or server skill
+  of the same name. `"file": <relative path>` reads a text file beside it (the skill's text lists them, at most 50): text
+  only, at most 256 KB, inside the skill's own folder with links resolved at that read (no `..`, no absolute path, no link
+  out). It is never always-loaded. Each index line is one line of data (a name of at most 64 characters, a description
+  of at most 240), and the set lists at most 40 skills or 8,000 characters; the index says how many more are on, and
+  Settings shows which.
+- **Nothing is run.** The index and each skill's text say so: scripts, hooks and commands in a skill are not executed,
+  tools it names may not exist here, and its text is guidance for design work that grants no permission. Approvals are
+  as they were.
+- **Only the in-app agent.** API turns and Claude Code and Codex turns (the session's route) alike, except a small-window
+  model's (Apple Intelligence), which has no room for them, as for a connected server's. Never `silverpoint
+  mcp`, the app's MCP server, `silverpoint tools`, `call`, `instructions` or `skills`: there `read_skill` lists none and
+  refuses one naming `agentSkill` without reading anything. The bundled, package, user and document skills still reach
+  MCP clients as before.
+- **The log and the prompt version.** The `skills` line lists each offered one with `"source": "agentSkills"`, its folder
+  and a hash, and the prompt version covers them; with none turned on both are as they were. Telemetry gets nothing new.
 
 ## House rules
 
