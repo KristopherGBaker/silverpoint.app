@@ -20,6 +20,9 @@ Choose **File ▸ New from Template ▸ Mobile App (iPhone screens)**. A documen
 side, `iPhone 1` and `iPhone 2`. In the Layers list, rename them **Home** and **Habit**: the agent finds frames by name,
 and so do the rest of these steps.
 
+Every menu command in these steps is also in the command palette. Press ⇧⌘P, type part of the command's name, such as
+`template`, and press Return to run it.
+
 ![The Mobile App template: two empty iPhone frames named Home and Habit on the canvas](/assets/images/tutorial/01-template.png)
 
 ## 2. The first turn: a style, Ask first and its cards
@@ -67,6 +70,9 @@ component and every instance of it follows; ask "mark stretching done" and the a
 variant (`set_variant`), keeping its label.
 
 ![The Habit row component set: a done row with a filled check and a to-do row with an outlined one](/assets/images/tutorial/03-habit-row.png)
+
+To name a layer without selecting it, type @ in the composer and pick the layer from the list, then finish your message.
+The agent is told which layer you mean. The list has the files you attached too.
 
 ## 4. Variables and themes
 
@@ -164,3 +170,5 @@ opens it.
 What changed: written against Silverpoint 2026.46.1, the first version of this tutorial.
 
 2026.52.1: section 7 now says that each result from Claude Code names the document it acted on, and that with several documents open an edit must name its document or it is refused.
+
+2026.52.2: section 1 now shows the command palette (⇧⌘P), and section 3 shows how to name a layer or an attached file with @ in the composer.
