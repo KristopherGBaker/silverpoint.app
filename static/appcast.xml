@@ -5,6 +5,36 @@
     <description>Silverpoint's updates</description>
     <language>en</language>
     <item>
+      <title>Silverpoint 2026.52.3 (2026.52.3)</title>
+      <pubDate>Tue, 22 Dec 2026 17:50:02 +0000</pubDate>
+      <sparkle:version>2026.52.3</sparkle:version>
+      <sparkle:shortVersionString>2026.52.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description sparkle:format='markdown'>## Silverpoint 2026.52.3
+
+The ninth beta build. Installing it starts the beta's 60 days again.
+
+**New in this build**
+
+- **A scale tool.** Press K and drag to scale layers whole. Text sizes, stroke widths and spacing scale with them. The
+  agent can scale layers the same way.
+- **Crop an image.** Select an image and double-click it, choose Object ▸ Crop Image, or click Crop in the inspector. Drag
+  to show only part of the picture. The crop shows on the canvas and in every export. A design with a crop opens read-only
+  in earlier versions of Silverpoint.
+- **Pick a color from the screen.** Every color row in the inspector now has an eyedropper. Choose Object ▸ Pick Color
+  (⇧I) to pick a color for the selection's fill.
+- **Skills from your coding agents.** Silverpoint's agent can now use the skills you keep for Claude Code, Codex and
+  other coding agents. Each skill is off until you turn it on in Settings.
+
+**Also**
+
+- When you hold ⇧ to move along one axis, the layer no longer drifts on the other axis when it snaps.
+- The Skills page on silverpoint.app covers the skills from your coding agents.
+</description>
+      <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.52.3/Silverpoint-2026.52.3.dmg' length='36510634' type='application/octet-stream' sparkle:edSignature='WdGQ4iWIF7GTo0oI2Oeq+7sn5kw/MiCqRWq7LkGjjde2EYokReuXv464y9V80DBrB1ZFDCCFFtuR+2fyhIb6BQ=='/>
+    </item>
+    
+    <item>
       <title>Silverpoint 2026.52.2 (2026.52.2)</title>
       <pubDate>Tue, 22 Dec 2026 04:43:51 +0000</pubDate>
       <sparkle:version>2026.52.2</sparkle:version>
@@ -35,6 +65,7 @@ The eighth beta build. Installing it starts the beta's 60 days again.
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.52.2/Silverpoint-2026.52.2.dmg' length='36817953' type='application/octet-stream' sparkle:edSignature='gpklfjhEQ8arcCBMhaOTr0XbdUTFJUpZWzSFaWxSrLvZHRA7RqrIORdzNadixAWaYqJ0Vm6Z8IiyeYWzIRAwAQ=='/>
     </item>
     
+    
     <item>
       <title>Silverpoint 2026.52.1 (2026.52.1)</title>
       <pubDate>Mon, 21 Dec 2026 08:23:24 +0000</pubDate>
@@ -60,6 +91,7 @@ The seventh beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.52.1/Silverpoint-2026.52.1.dmg' length='35847679' type='application/octet-stream' sparkle:edSignature='+NLN48L/eDwX2TrcJtSVbzlV2y5mf1KMdwr2gvLGcrZu09Ts3s6sbI2zl7XGKVQev+QwqWP1M60KL3NVcta7CQ=='/>
     </item>
+    
     
     
     <item>
@@ -98,6 +130,7 @@ The sixth beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.47.2 (2026.47.2)</title>
       <pubDate>Wed, 18 Nov 2026 22:01:11 +0000</pubDate>
@@ -129,6 +162,7 @@ The fifth beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.47.1 (2026.47.1)</title>
       <pubDate>Tue, 17 Nov 2026 20:01:44 +0000</pubDate>
@@ -156,6 +190,7 @@ The fifth beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.47.1/Silverpoint-2026.47.1.dmg' length='34233186' type='application/octet-stream' sparkle:edSignature='KiH8i4XHEUUiqP63nDWWrUvmGPYvI9B4Q84jrJgUo7Ul3afLVLnu7i2LAJVSJzWsM84pC2kXU2burO+VvrjvCg=='/>
     </item>
+    
     
     
     
@@ -208,6 +243,7 @@ The fourth beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.46.1 (2026.46.1)</title>
       <pubDate>Tue, 10 Nov 2026 03:19:56 +0000</pubDate>
@@ -242,6 +278,7 @@ The third beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.46.1/Silverpoint-2026.46.1.dmg' length='34311457' type='application/octet-stream' sparkle:edSignature='jEV7gVlOffaKD2NaVJnXkRvzw8XmupmXK7rz82CXz+XcAjTDSpQoc2Afd6G3CnN7yw7KmWpU+lIhACl6bU63AQ=='/>
     </item>
+    
     
     
     
@@ -298,6 +335,7 @@ The second beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.45.1 (2026.45.1)</title>
       <pubDate>Thu, 05 Nov 2026 19:14:20 +0000</pubDate>
@@ -335,6 +373,7 @@ canvas; edit it by hand or keep talking to it. It is free while it is in beta.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.45.1/Silverpoint-2026.45.1.dmg' length='32303531' type='application/octet-stream' sparkle:edSignature='XZQFTUvTqwuVWePQ5SBjYYAf67Um0wjOWf1WuTVvZsIgVLMckHrNl1u4qLYNaNIBpn/IwYQNBQW7cebcg+v6AQ=='/>
     </item>
+  
   
   
   
