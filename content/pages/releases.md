@@ -5,6 +5,24 @@ summary: "What changed in each build of the Silverpoint beta, newest first."
 layout: article
 ---
 
+## 2026.52.3
+
+December 23, 2026.
+
+The ninth beta build. Installing it starts the beta's 60 days again.
+
+### New in this build
+
+- **A scale tool.** Press K and drag to scale layers whole. Text sizes, stroke widths and spacing scale with them. The agent can scale layers the same way.
+- **Crop an image.** Select an image and double-click it, choose Object ▸ Crop Image, or click Crop in the inspector. Drag to show only part of the picture. The crop shows on the canvas and in every export. A design with a crop opens read-only in earlier versions of Silverpoint.
+- **Pick a color from the screen.** Every color row in the inspector now has an eyedropper. Choose Object ▸ Pick Color (⇧I) to pick a color for the selection's fill.
+- **Skills from your coding agents.** Silverpoint's agent can now use the skills you keep for Claude Code, Codex and other coding agents. Each skill is off until you turn it on in Settings.
+
+### Also
+
+- When you hold ⇧ to move along one axis, the layer no longer drifts on the other axis when it snaps.
+- The Skills page on silverpoint.app covers the skills from your coding agents.
+
 ## 2026.52.2
 
 December 22, 2026.
