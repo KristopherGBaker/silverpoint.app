@@ -5,6 +5,25 @@ summary: "What changed in each build of the Silverpoint beta, newest first."
 layout: article
 ---
 
+## 2026.52.2
+
+December 22, 2026.
+
+The eighth beta build. Installing it starts the beta's 60 days again.
+
+### New in this build
+
+- **A command palette.** Press ⇧⌘P and type part of a command's name to find any menu command. Press Return to run it.
+- **Name a layer or a file with @.** Type @ in the agent's composer and pick a layer or an attached file from the list. The agent is told which one you mean.
+- **Remove an image's background.** Choose Object ▸ Path ▸ Remove Background to cut out the subject of an image. The work happens on this Mac, so the image is not sent anywhere. The agent can remove a background too.
+- **Type or paste a color.** A color field in the inspector now takes a color as hex, as CSS rgb() or hsl(), or as a CSS color name. It takes the opacity too.
+- **Comment threads the agent starts.** The agent can now start a comment thread of its own. It can resolve or reopen a thread without adding a reply, and it can see which threads are waiting for it.
+
+### Also
+
+- A value you type in the inspector now goes to the layers you typed it for, even if you select another layer before you leave the field.
+- The names of Silverpoint's document types now show in Japanese when the app runs in Japanese.
+
 ## 2026.52.1
 
 December 21, 2026.
