@@ -96,9 +96,10 @@ Silverpoint には 17 のスキルが同梱されています（`Packages/Silver
 | `design-system` | トークン、コンポーネント、そのドキュメント化 |
 | `poster` | ポスター：まず名前の付いたデザイン哲学、フレームのサイズ、構図、画像としての文字 |
 | `generative-art` | Silverpoint のシェイプによる、シード付きのルールベースのアート：まずシードとパラメーター、決定的なバリエーション |
+| `shaders` | 必要なときに：GLSL のサブセットで書くシェーダーの塗り（`set_shader`、`list_shaders`、`get_shader`）、アノテーションの文法、uniform と `time`、完全な例、`line:column` と Metal のエラーの読み方、デザインの指針（静かな背景、上に載せる文字の読みやすさ、すりガラスのカード、パフォーマンス、コードの書き出しは今後） |
 | `diagrams` | アーキテクチャ、フローチャート、ステートマシン、ER モデル、ツリー、レイヤーの積み重ね、依存関係のグラフ、データフロー、シーケンス：描かないほうがよいとき、種類の選び方、予算（ノード約 9、コネクタ 12、アクセント 2）と分割、スタイル（パレットの変数、細線、アクセント 1 つ、横並びの凡例、ダイアグラムのプリセット 3 つ）、コネクタのルール、配置、`connect`、`layout_diagram`、スクリーンショット、修正の流れ、チェックリスト、種類ごとの注意点 |
 | `existing-app` | 添付されたアプリやリポジトリの調べ方と、そこで有効なデザイン原則 |
-| `export` | 必要なときに：コードの書き出し（SwiftUI、React、Compose、UIKit、HTML）、コードとダイアグラムの読み込み、ウェブサイトの公開（Inkwell のテーマ） |
+| `export` | 必要なときに：コードの書き出し（SwiftUI、React、Compose、UIKit、HTML）、コードとダイアグラムの読み込み、ウェブサイトの公開（Inkwell のテーマ）、コーディングエージェントへのデザインの引き渡し（`hand_off`） |
 | `version-history` | バージョン間の変更の説明と取り消し |
 
 プラットフォームのスキルは、Apple の Human Interface Guidelines と Material 3 のデザイントークンをもとに Silverpoint 自身の言葉で書かれています。表現系のスキルは、公開されているデザインスキルの考え方をもとにしています。調査メモは `docs/research/design-guidance/` にあります。`diagrams` は Cathryn Lavery の diagram-design（MIT）から考え方を取り入れ、私たち自身の言葉で書いているので、表記は必要ありません。

@@ -91,7 +91,12 @@ to `mode: dark`, so you see both at once.
 
 ## 5. The website: auto layout and grids
 
-Now the one-page site, on the same variables:
+Give the website a page of its own. In the **Pages** section of the sidebar, rename the page you are on **App**, then add
+a second page and name it **Website**. The new page has its own empty canvas, and the two screens stay on App. **View ▸
+Previous Page** (⌥⌘↑) and **View ▸ Next Page** (⌥⌘↓) switch between them. A document with more than one page opens
+read-only in versions of Silverpoint before 2026.52.4.
+
+Stay on the Website page: the agent is told which page you are on. Now the one-page site, on the same variables:
 
     Now Tally's one-page website, on the same variables: a hero, the art, three features.
 
@@ -111,9 +116,9 @@ With a reviewer set before the website turn of section 5, that turn ends with **
 
 ![The review item in the agent panel: two suggestions for the website and Outcome: Ship](/assets/images/tutorial/06-design-review.png)
 
-**A critique.** Select Home and send `/critique contrast and hierarchy`. This turn only looks: it is offered only the
-tools that read, so nothing on the canvas changes. It answers with strengths and issues, each with a fix, and ends on a
-question card about what to change.
+**A critique.** Go back to the App page, select Home and send `/critique contrast and hierarchy`. This turn only looks: it
+is offered only the tools that read, so nothing on the canvas changes. It answers with strengths and issues, each with a
+fix, and ends on a question card about what to change.
 
 ![The /critique turn: strengths, three issues with fixes, and a question card](/assets/images/tutorial/06-critique.png)
 
@@ -132,7 +137,7 @@ Version…** (or `/version before shader`) names the current state.
 ## 7. A shader, from Claude Code over MCP
 
 The agent in the panel is one way in; Claude Code and Codex are another. Choose **Help ▸ Connect Claude Code or
-Codex…**: Settings ▸ MCP shows the line to add to your client. With the document open, ask Claude Code:
+Codex…**: Settings ▸ MCP shows the line to add to your client. With the document open on the Website page, ask Claude Code:
 
     In my open Silverpoint document, put the Mesh Gradient shader preset on Tally's hero art.
 
@@ -146,7 +151,7 @@ gradient. In the app, select a node and choose **Shader…** in its fill's paint
 
 ## 8. Hand-off: code, the guide and a version
 
-Select the Today screen and open the **Inspect** tab: it shows the code for the selection.
+Go back to the App page, select the Today screen and open the **Inspect** tab: it shows the code for the selection.
 **File ▸ Export Code or Tokens…** (⌥⇧⌘E) writes SwiftUI, HTML and the other targets, with the variables as tokens.
 
 ![The Inspect tab beside the canvas, showing the code for the selected frame](/assets/images/tutorial/08-inspect.png)
@@ -161,9 +166,9 @@ state you handed off.
 
 ## 9. Publish the website
 
-Choose **File ▸ Publish Website…**. Under **Project**, **Choose…** an empty folder for a new Inkwell site, check the
-**Files to write**, then press **Publish**: Silverpoint builds the site with your installed `inkwell`, and **Preview**
-opens it.
+Go to the Website page and choose **File ▸ Publish Website…**. Under **Project**, **Choose…** an empty folder for a new
+Inkwell site, check the **Files to write**, then press **Publish**: Silverpoint builds the site with your installed
+`inkwell`, and **Preview** opens it.
 
 ## What changed
 
@@ -172,3 +177,5 @@ What changed: written against Silverpoint 2026.46.1, the first version of this t
 2026.52.1: section 7 now says that each result from Claude Code names the document it acted on, and that with several documents open an edit must name its document or it is refused.
 
 2026.52.2: section 1 now shows the command palette (⇧⌘P), and section 3 shows how to name a layer or an attached file with @ in the composer.
+
+2026.52.4: section 5 now puts the website on a page of its own, and sections 6 to 9 say which page to be on.

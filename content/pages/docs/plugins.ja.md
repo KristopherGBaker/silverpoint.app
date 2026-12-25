@@ -114,7 +114,7 @@ stdin:
 {"protocol": 1, "kind": "exporter", "document": <document JSON>, "renders": [{"frameID": "home", "png": "<base64>"}]}
 ```
 
-`document` は Silverpoint の JSON スキーマで表したドキュメント（`.silverpoint` パッケージの `document.json`）です。ノードを選択しているときは、そのノードだけを `children` にした同じドキュメントになります。[権限](#permissions)を宣言している場合は、それが許すキーだけが残ります。`renders` はマニフェストで `"renders": true` を設定したときだけ入ります。トップレベルのフレーム（選択があるときはその中の）ごとに 2× の PNG が 1 つずつ、読む順に並びます。
+`document` は Silverpoint の JSON スキーマで表したドキュメント（`.silverpoint` パッケージの `document.json`）です。ノードを選択しているときは、そのノードだけを `children` にした同じドキュメントになります。[権限](#permissions)を宣言している場合は、それが許すキーだけが残ります。`renders` はマニフェストで `"renders": true` を設定したときだけ入ります。トップレベルのフレーム（選択があるときはその中の）ごとに 2× の PNG が 1 つずつ、ページごとに、各ページの中では読む順に並びます。
 
 stdout: `{"files": [{"path", "contents"}]}`。上と同じようにチェックされ、ユーザーが選んだフォルダの下に書き込まれます（ファイル ▸ 別の形式で書き出すがフォルダを尋ねます）。内容はテキストです。
 

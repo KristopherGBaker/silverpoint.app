@@ -170,7 +170,7 @@ stdin:
 `document` is the document in the Silverpoint JSON schema (the `.silverpoint` package's `document.json`), or, when nodes are
 selected, the same document with only those nodes as its `children`; with declared [permissions](#permissions) only the keys
 they allow are kept. `renders` is there only when the manifest sets
-`"renders": true`: one 2× PNG per top-level frame (of the selection, when there is one), in reading order.
+`"renders": true`: one 2× PNG per top-level frame (of the selection, when there is one), page by page, in reading order on each.
 
 stdout: `{"files": [{"path", "contents"}]}`, checked as above and written under the folder the user chose (File ▸ Export As asks
 for one). Contents are text.
