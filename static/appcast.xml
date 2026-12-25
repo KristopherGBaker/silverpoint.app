@@ -5,6 +5,41 @@
     <description>Silverpoint's updates</description>
     <language>en</language>
     <item>
+      <title>Silverpoint 2026.52.4 (2026.52.4)</title>
+      <pubDate>Fri, 25 Dec 2026 22:08:04 +0000</pubDate>
+      <sparkle:version>2026.52.4</sparkle:version>
+      <sparkle:shortVersionString>2026.52.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description sparkle:format='markdown'>## Silverpoint 2026.52.4
+
+The tenth beta build. Installing it starts the beta's 60 days again.
+
+**New in this build**
+
+- **Pages.** A document can now hold several pages, each with its own canvas and view. The new Pages section of the
+  sidebar adds, renames, duplicates, deletes and reorders them. Drag layers onto a page there, or choose Move to Page.
+  View ▸ Next Page (⌥⌘↓), Previous Page (⌥⌘↑) and Go to Page switch between them. Find, Version History, prototype links
+  and comments say which page they are on. Present, the deck, frame PNGs, hand-off and publishing go page by page, and
+  some exports ask whether to export This Page or All Pages. A document with more than one page opens read-only in earlier
+  versions of Silverpoint.
+- **The agent knows your pages.** The agent is told which pages a document has and which one you are on, and can read,
+  choose and manage them. MCP clients and the `silverpoint` command can do the same.
+- **Figma pages come in as pages.** A Figma file's pages are imported as pages. Updating from Figma finds them again and
+  keeps what you rearranged in Silverpoint.
+- **Import a web page.** File ▸ Import ▸ Web Page… brings a live or saved web page in as one frame of editable layers. It
+  keeps the page's text, colors, pictures, icons and divider lines. The agent can import a page too, and asks you first
+  each time.
+
+**Also**
+
+- The Design tab fits a narrow sidebar. Theme options that don't fit become a pop-up menu.
+- A Claude Code or Codex session is told when a turn is about another page.
+- A very large number in a tool call no longer ends an agent session.
+</description>
+      <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.52.4/Silverpoint-2026.52.4.dmg' length='37604798' type='application/octet-stream' sparkle:edSignature='1+6RWzkj8W/fzBV+aGvy6kVd8aY1i1r5HGLPQmab9Qn9KJF2m9TPChpHbmzAwqmTLoNcbR+u7xI0UnAMUgOQAg=='/>
+    </item>
+    
+    <item>
       <title>Silverpoint 2026.52.3 (2026.52.3)</title>
       <pubDate>Tue, 22 Dec 2026 17:50:02 +0000</pubDate>
       <sparkle:version>2026.52.3</sparkle:version>
@@ -33,6 +68,7 @@ The ninth beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.52.3/Silverpoint-2026.52.3.dmg' length='36510634' type='application/octet-stream' sparkle:edSignature='WdGQ4iWIF7GTo0oI2Oeq+7sn5kw/MiCqRWq7LkGjjde2EYokReuXv464y9V80DBrB1ZFDCCFFtuR+2fyhIb6BQ=='/>
     </item>
+    
     
     <item>
       <title>Silverpoint 2026.52.2 (2026.52.2)</title>
@@ -66,6 +102,7 @@ The eighth beta build. Installing it starts the beta's 60 days again.
     </item>
     
     
+    
     <item>
       <title>Silverpoint 2026.52.1 (2026.52.1)</title>
       <pubDate>Mon, 21 Dec 2026 08:23:24 +0000</pubDate>
@@ -91,6 +128,7 @@ The seventh beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.52.1/Silverpoint-2026.52.1.dmg' length='35847679' type='application/octet-stream' sparkle:edSignature='+NLN48L/eDwX2TrcJtSVbzlV2y5mf1KMdwr2gvLGcrZu09Ts3s6sbI2zl7XGKVQev+QwqWP1M60KL3NVcta7CQ=='/>
     </item>
+    
     
     
     
@@ -131,6 +169,7 @@ The sixth beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.47.2 (2026.47.2)</title>
       <pubDate>Wed, 18 Nov 2026 22:01:11 +0000</pubDate>
@@ -163,6 +202,7 @@ The fifth beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.47.1 (2026.47.1)</title>
       <pubDate>Tue, 17 Nov 2026 20:01:44 +0000</pubDate>
@@ -190,6 +230,7 @@ The fifth beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.47.1/Silverpoint-2026.47.1.dmg' length='34233186' type='application/octet-stream' sparkle:edSignature='KiH8i4XHEUUiqP63nDWWrUvmGPYvI9B4Q84jrJgUo7Ul3afLVLnu7i2LAJVSJzWsM84pC2kXU2burO+VvrjvCg=='/>
     </item>
+    
     
     
     
@@ -244,6 +285,7 @@ The fourth beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.46.1 (2026.46.1)</title>
       <pubDate>Tue, 10 Nov 2026 03:19:56 +0000</pubDate>
@@ -278,6 +320,7 @@ The third beta build. Installing it starts the beta's 60 days again.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.46.1/Silverpoint-2026.46.1.dmg' length='34311457' type='application/octet-stream' sparkle:edSignature='jEV7gVlOffaKD2NaVJnXkRvzw8XmupmXK7rz82CXz+XcAjTDSpQoc2Afd6G3CnN7yw7KmWpU+lIhACl6bU63AQ=='/>
     </item>
+    
     
     
     
@@ -336,6 +379,7 @@ The second beta build. Installing it starts the beta's 60 days again.
     
     
     
+    
     <item>
       <title>Silverpoint 2026.45.1 (2026.45.1)</title>
       <pubDate>Thu, 05 Nov 2026 19:14:20 +0000</pubDate>
@@ -373,6 +417,7 @@ canvas; edit it by hand or keep talking to it. It is free while it is in beta.
 </description>
       <enclosure url='https://github.com/KristopherGBaker/silverpoint.app/releases/download/v2026.45.1/Silverpoint-2026.45.1.dmg' length='32303531' type='application/octet-stream' sparkle:edSignature='XZQFTUvTqwuVWePQ5SBjYYAf67Um0wjOWf1WuTVvZsIgVLMckHrNl1u4qLYNaNIBpn/IwYQNBQW7cebcg+v6AQ=='/>
     </item>
+  
   
   
   
