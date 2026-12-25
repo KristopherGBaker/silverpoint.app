@@ -5,6 +5,25 @@ summary: "What changed in each build of the Silverpoint beta, newest first."
 layout: article
 ---
 
+## 2026.52.4
+
+December 26, 2026.
+
+The tenth beta build. Installing it starts the beta's 60 days again.
+
+### New in this build
+
+- **Pages.** A document can now hold several pages, each with its own canvas and view. The new Pages section of the sidebar adds, renames, duplicates, deletes and reorders them. Drag layers onto a page there, or choose Move to Page. View ▸ Next Page (⌥⌘↓), Previous Page (⌥⌘↑) and Go to Page switch between them. Find, Version History, prototype links and comments say which page they are on. Present, the deck, frame PNGs, hand-off and publishing go page by page, and some exports ask whether to export This Page or All Pages. A document with more than one page opens read-only in earlier versions of Silverpoint.
+- **The agent knows your pages.** The agent is told which pages a document has and which one you are on, and can read, choose and manage them. MCP clients and the `silverpoint` command can do the same.
+- **Figma pages come in as pages.** A Figma file's pages are imported as pages. Updating from Figma finds them again and keeps what you rearranged in Silverpoint.
+- **Import a web page.** File ▸ Import ▸ Web Page… brings a live or saved web page in as one frame of editable layers. It keeps the page's text, colors, pictures, icons and divider lines. The agent can import a page too, and asks you first each time.
+
+### Also
+
+- The Design tab fits a narrow sidebar. Theme options that don't fit become a pop-up menu.
+- A Claude Code or Codex session is told when a turn is about another page.
+- A very large number in a tool call no longer ends an agent session.
+
 ## 2026.52.3
 
 December 23, 2026.
